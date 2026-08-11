@@ -28,6 +28,25 @@ function filterProducts(products, criteria) {
   });
 }
 
+function sortProducts(products, sortBy) {
+  if (!sortBy) {
+    return [...products];
+  }
+
+  const sorted = [...products];
+
+  if (sortBy === 'price_asc') {
+    return sorted.sort((a, b) => a.price - b.price);
+  }
+
+  if (sortBy === 'rating_desc') {
+    return sorted.sort((a, b) => b.rating - a.rating);
+  }
+
+  return sorted;
+}
+
 module.exports = {
   filterProducts,
+  sortProducts,
 };

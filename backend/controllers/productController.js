@@ -1,5 +1,5 @@
 const products = require('../data/products');
-const { filterProducts } = require('../services/productService');
+const { filterProducts, sortProducts } = require('../services/productService');
 
 const VALID_SORTS = new Set(['price_asc', 'rating_desc']);
 
@@ -48,10 +48,11 @@ function buildFilters(query) {
 function getProducts(query) {
   const filters = buildFilters(query);
   const filtered = filterProducts(products, filters);
+  const sorted = sortProducts(filtered, filters.sortBy);
 
   return {
-    products: filtered,
-    count: filtered.length,
+    products: sorted,
+    count: sorted.length,
   };
 }
 

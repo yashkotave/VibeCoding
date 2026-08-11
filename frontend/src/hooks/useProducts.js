@@ -38,7 +38,8 @@ export function useProducts(filters) {
     const sliderChanged = prev.minPrice !== filters.minPrice || prev.maxPrice !== filters.maxPrice;
     const categoriesChanged = !arraysEqual(prev.categories, filters.categories);
     const ratingChanged = prev.minRating !== filters.minRating;
-    const shouldFetchImmediately = !hasFetched || categoriesChanged || ratingChanged;
+    const sortChanged = prev.sortBy !== filters.sortBy;
+    const shouldFetchImmediately = !hasFetched || categoriesChanged || ratingChanged || sortChanged;
 
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);

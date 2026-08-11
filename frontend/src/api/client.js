@@ -17,6 +17,10 @@ function buildQuery(filters) {
     params.set('minRating', String(filters.minRating));
   }
 
+  if (filters.sortBy) {
+    params.set('sortBy', filters.sortBy);
+  }
+
   return params.toString();
 }
 

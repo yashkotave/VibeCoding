@@ -8,6 +8,7 @@ const initialFilters = {
   minPrice: 0,
   maxPrice: 250,
   minRating: null,
+  sortBy: '',
 };
 
 function reducer(state, action) {
@@ -28,6 +29,8 @@ function reducer(state, action) {
     }
     case 'setMinRating':
       return { ...state, minRating: action.value };
+    case 'setSortBy':
+      return { ...state, sortBy: action.value };
     case 'reset':
       return initialFilters;
     default:
@@ -51,7 +54,31 @@ function App() {
             <p className="eyebrow">Vibe Coding Marketplace</p>
             <h1>Product Browser</h1>
           </div>
-          <div className="sort-placeholder">Sort controls will appear here.</div>
+
+          <div className="results-top-bar">
+            <div>
+              <p className="result-count">
+                Showing {loading ? '...' : products.length} product
+                {products.length === 1 ? '' : 's'}
+              </p>
+            </div>
+
+            <label htmlFor="sort-select" className="sort-label">
+              Sort By
+            </label>
+            <select
+              id="sort-select"
+              value={filters.sortBy}
+              onChange={(event) =>
+                dispatch({ type: 'setSortBy', value: event.target.value })
+              }
+              className="sort-select"
+            >
+              <option value="">Default</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="rating_desc">Top Rated First</option>
+            </select>
+          </div>
         </div>
 
         <ProductGrid
